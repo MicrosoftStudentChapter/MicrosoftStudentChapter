@@ -6,8 +6,14 @@ Fonts: Segoe UI, read from C:/Windows/Fonts. Text is written as outlines, so
 Look:  the dotted wordmark from mlsctiet.com, white fading to blue on near-black.
        Cards, tiles and buttons come in a dark and a light version.
 
+Logos: assets/icons. Brand marks are from Simple Icons (CC0), the globe, people
+       and envelope from Lucide (ISC). Each is drawn in one palette colour.
+
 The HELLO sign is not drawn here: scripts/hello.py in the .github repo draws it.
 """
+import base64
+import io
+import re
 from pathlib import Path
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -21,19 +27,19 @@ DARK = dict(bg="#080E12", line="#1D3247", text="#FFFFFF", soft="#A9B8C6", blue="
 LIGHT = dict(bg="#FFFFFF", line="#C9D8E6", text="#080E12", soft="#465564", blue="#0067C0", dot="#BBD6EE")
 DOT_TOP, DOT_BOTTOM = (255, 255, 255), (0, 120, 215)
 
-# file, title, description lines, footer, 9x9 dot icon ("#" blue, "o" blinking)
+# file, title, description lines, languages (icon, name), 9x9 dot icon ("#" blue, "o" blinking)
 CARDS = [
-    ("timetable", "Timetable Generator", ["Turns the university's timetable", "spreadsheet into your own schedule."], "Go, HTML",
+    ("timetable", "Timetable Generator", ["Turns the university's timetable", "spreadsheet into your own schedule."], [("go", "Go"), ("html5", "HTML")],
      ".#.....#. ######### #.......# #.o.#.#.# #.......# #.#.o.#.# #.......# #.#.#.o.# #########"),
-    ("linky", "Linky", ["A URL shortener with custom link", "names on a domain you already own."], "JavaScript, Go",
+    ("linky", "Linky", ["A URL shortener with custom link", "names on a domain you already own."], [("javascript", "JavaScript"), ("go", "Go")],
      ".....###. ....#...# ...#....# ..#..o.#. .#..o..#. .#.o..#.. #....#... #...#.... .###....."),
-    ("tech-resources", "Tech Resources", ["Free roadmaps for web, app, ML,", "DevOps, security, games and DSA."], "Markdown",
+    ("tech-resources", "Tech Resources", ["Free roadmaps for web, app, ML,", "DevOps, security, games and DSA."], [("markdown", "Markdown")],
      "......... ###...### #..#.#..# #o..#.o.# #...#...# #oo.#.oo# #...#...# ###.#.### ...###..."),
-    ("leaderboard", "30 Days of Code", ["The leaderboard behind our daily", "commit challenge."], "TypeScript",
+    ("leaderboard", "30 Days of Code", ["The leaderboard behind our daily", "commit challenge."], [("typescript", "TypeScript")],
      "....o.... ...ooo... ....o.... ...###... ...#.#... ####.#... #..#.#### #..#.#..# #########"),
-    ("makeathon", "Makeathon 6", ["The website for the sixth edition", "of our hackathon."], "JavaScript",
+    ("makeathon", "Makeathon 6", ["The website for the sixth edition", "of our hackathon."], [("javascript", "JavaScript")],
      ".....##.. ....##... ...##.... ..##..... .#ooooo#. .....##.. ....##... ...##.... ..##....."),
-    ("irc-server", "IRC Server", ["Decentralised chat over a tree of", "servers. No longer maintained."], "C++",
+    ("irc-server", "IRC Server", ["Decentralised chat over a tree of", "servers. No longer maintained."], [("cplusplus", "C++")],
      "...###... ...#o#... ...###... ....#.... .#######. .#.....#. ###...### #o#...#o# ###...###"),
 ]
 DIGITS = {
@@ -44,8 +50,14 @@ DIGITS = {
     "9": ".###. #...# #...# .#### ....# ....# .###.",
 }
 EDITIONS = ["3077", "4", "5", "6", "7", "8"]
-BUTTONS = [("discord", "Join our Discord", True), ("website", "Website", False),
-           ("team", "Meet the team", False), ("email", "Email us", False)]
+# file and icon, label, filled blue
+BUTTONS = [("discord", "Join our Discord", True), ("globe", "Website", False),
+           ("users", "Meet the team", False), ("mail", "Email us", False),
+           ("instagram", "Instagram", False), ("linkedin", "LinkedIn", False),
+           ("youtube", "YouTube", False), ("linktree", "Linktree", False)]
+# small icons that sit beside text links
+LINKS = ["globe", "smartphone", "gamepad-2", "binary", "brain", "layers", "bot", "server", "shield",
+         "calendar", "book-open", "discord", "mail", "github", "markdown"]
 
 _fonts = {}
 
@@ -77,6 +89,25 @@ def text(s, x, y, size, fill, face=REG):
 def dots(points, colour, size, attrs=""):
     d = "".join(f"M{x:g} {y:g}h0" for x, y in points)
     return f'<path fill="none" stroke="{colour}" stroke-width="{size}" stroke-linecap="round" d="{d}"{attrs}/>'
+
+
+def icon(name, x, y, size, colour):
+    """A 24x24 icon file, scaled to size and drawn in one colour."""
+    raw = (OUT / "icons" / f"{name}.svg").read_text(encoding="utf-8")
+    shapes = "".join(re.findall(r"<(?:path|circle|rect|line)[^>]*/>", raw))
+    paint = (f'fill="none" stroke="{colour}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+             if "currentColor" in raw else f'fill="{colour}"')
+    return f'<g transform="translate({x:g} {y:g}) scale({size/24:g})" {paint}>{shapes}</g>'
+
+
+def badge(x, y, height):
+    """The chapter badge, embedded because SVGs on GitHub cannot load other files."""
+    img = Image.open(OUT / "icons" / "mlsc-badge.png")
+    w = round(img.width * height / img.height)
+    buf = io.BytesIO()
+    img.resize((w * 2, height * 2), Image.LANCZOS).save(buf, "PNG", optimize=True)
+    data = base64.b64encode(buf.getvalue()).decode()
+    return f'<image x="{x}" y="{y}" width="{w}" height="{height}" href="data:image/png;base64,{data}"/>'
 
 
 def pattern(rows, x, y, step, mark):
@@ -124,24 +155,28 @@ def banner():
     for b, colours in sorted(bands.items()):
         body += f'<g class="b" style="animation-delay:{b*.05:.2f}s,{2.5+b*.07:.2f}s">'
         body += "".join(dots(p, c, 5.6) for c, p in colours.items()) + "</g>"
-    body += text("Microsoft Learn Student Chapter", left, 344, 40, "#FFFFFF", SEMI)
-    body += text("Thapar Institute of Engineering and Technology, Patiala", left, 388, 26, DARK["soft"])
+    body += badge(left, 304, 120)
+    body += text("Microsoft Learn Student Chapter", left + 132, 360, 40, "#FFFFFF", SEMI)
+    body += text("Thapar Institute of Engineering and Technology, Patiala", left + 132, 402, 26, DARK["soft"])
     body += motion(".b{animation:i .7s ease-out backwards,g 6s ease-in-out infinite}"
                    "@keyframes i{from{opacity:.25}}"
                    "@keyframes g{0%,16%,100%{opacity:1}8%{opacity:.35}}")
     svg("banner", w, h, "MLSC, Microsoft Learn Student Chapter, Thapar Institute of Engineering and Technology", body)
 
 
-def card(name, title, lines, foot, icon):
+def card(name, title, lines, langs, art):
     for mode, t in (("dark", DARK), ("light", LIGHT)):
         body = text(title, 24, 44, 22, t["text"], SEMI)
         for i, line in enumerate(lines):
             assert width(line, 16) < 276, f"runs under the icon: {line}"
             body += text(line, 24, 76 + i * 24, 16, t["soft"])
-        body += text(foot, 24, 136, 14, t["blue"], SEMI)
-        body += dots(pattern(icon, 316, 28, 7, "."), t["dot"], 2)
-        body += dots(pattern(icon, 316, 28, 7, "#"), t["blue"], 5)
-        for i, p in enumerate(pattern(icon, 316, 28, 7, "o")):
+        x = 24
+        for logo, lang in langs:
+            body += icon(logo, x, 122, 18, t["blue"]) + text(lang, x + 26, 136, 14, t["blue"], SEMI)
+            x += 26 + width(lang, 14, SEMI) + 20
+        body += dots(pattern(art, 316, 28, 7, "."), t["dot"], 2)
+        body += dots(pattern(art, 316, 28, 7, "#"), t["blue"], 5)
+        for i, p in enumerate(pattern(art, 316, 28, 7, "o")):
             body += dots([p], t["text"], 5, f' class="o" style="animation-delay:{i*.35:.2f}s"')
         body += motion(".o{animation:o 2.8s ease-in-out infinite}@keyframes o{0%,60%,100%{opacity:1}30%{opacity:.15}}")
         svg(f"{name}-{mode}", 400, 160, title, body, t)
@@ -177,15 +212,24 @@ def event():
 def buttons():
     for name, label, primary in BUTTONS:
         for mode, t in (("dark", DARK), ("light", LIGHT)):
-            w = round(width(label, 16, SEMI)) + 40
+            w = round(width(label, 16, SEMI)) + 60
             fill, colour = ("#0067C0", "#FFFFFF") if primary else (t["bg"], t["text"])
-            svg(f"button-{name}-{mode}", w, 44, label, text(label, 20, 27.5, 16, colour, SEMI), t, 8, fill,
+            svg(f"button-{name}-{mode}", w, 44, label, icon(name, 16, 13, 18, colour) + text(label, 42, 27.5, 16, colour, SEMI), t, 8, fill,
                 "#0067C0" if primary else t["line"])
+
+
+def link_icons():
+    for name in LINKS:
+        for mode, t in (("dark", DARK), ("light", LIGHT)):
+            (OUT / f"link-{name}-{mode}.svg").write_text(
+                f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">'
+                f'{icon(name, 0, 0, 16, t["blue"])}</svg>\n', encoding="utf-8", newline="\n")
 
 
 banner()
 event()
 editions()
 buttons()
+link_icons()
 for c in CARDS:
     card(*c)

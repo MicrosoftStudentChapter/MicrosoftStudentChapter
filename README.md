@@ -2,10 +2,10 @@
 
 We're the students behind Makeathon, Techmeet and a steady supply of workshops at Thapar Institute. We also build software the campus uses, and most of it starts here. More than 150 people have contributed to our public repositories.
 
-<a href="https://discord.gg/hbNeZtS62D"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-discord-light.svg"><img src="assets/button-discord-dark.svg" width="158" alt="Join our Discord"></picture></a>
-<a href="https://mlsctiet.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-website-light.svg"><img src="assets/button-website-dark.svg" width="99" alt="Website"></picture></a>
-<a href="https://mlsctiet.com/our-team"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-team-light.svg"><img src="assets/button-team-dark.svg" width="147" alt="Meet the team"></picture></a>
-<a href="mailto:msc@thapar.edu"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-email-light.svg"><img src="assets/button-email-dark.svg" width="100" alt="Email us"></picture></a>
+<a href="https://discord.gg/hbNeZtS62D"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-discord-light.svg"><img src="assets/button-discord-dark.svg" width="178" alt="Join our Discord"></picture></a>
+<a href="https://mlsctiet.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-globe-light.svg"><img src="assets/button-globe-dark.svg" width="119" alt="Website"></picture></a>
+<a href="https://mlsctiet.com/our-team"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-users-light.svg"><img src="assets/button-users-dark.svg" width="167" alt="Meet the team"></picture></a>
+<a href="mailto:msc@thapar.edu"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-mail-light.svg"><img src="assets/button-mail-dark.svg" width="120" alt="Email us"></picture></a>
 
 <a href="https://makeathon-9.devfolio.co/overview"><img src="assets/makeathon-9.svg" width="100%" alt="Makeathon 9, 30 and 31 January 2027, in person at Thapar Institute. Apply on Devfolio."></a>
 
@@ -24,33 +24,33 @@ Pick a track. Each one is a free list of resources put together by our members.
 
 | Build | Think | Run and protect |
 | --- | --- | --- |
-| [Web development](https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Web%20Dev%20Resources.md) | [Data structures and algorithms](https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/DSA%20Resources%20.md) | [DevOps](https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/DevOps%20Resources.md) |
-| [App development](https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/App%20Development%20Resources.md) | [Machine learning](https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Machine%20Learning%20Resources.md) | [Cyber security](https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Cyber%20Security%20Resources.md) |
-| [Game development](https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Game%20Development%20Resources.md) | [Deep learning](https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Deep%20Learning%20resources.md) | |
-| | [AI](https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/AI%20resources.md) | |
+| <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Web%20Dev%20Resources.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-globe-light.svg"><img src="assets/link-globe-dark.svg" width="16" align="absmiddle" alt=""></picture> Web development</a> | <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/DSA%20Resources%20.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-binary-light.svg"><img src="assets/link-binary-dark.svg" width="16" align="absmiddle" alt=""></picture> Data structures and algorithms</a> | <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/DevOps%20Resources.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-server-light.svg"><img src="assets/link-server-dark.svg" width="16" align="absmiddle" alt=""></picture> DevOps</a> |
+| <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/App%20Development%20Resources.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-smartphone-light.svg"><img src="assets/link-smartphone-dark.svg" width="16" align="absmiddle" alt=""></picture> App development</a> | <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Machine%20Learning%20Resources.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-brain-light.svg"><img src="assets/link-brain-dark.svg" width="16" align="absmiddle" alt=""></picture> Machine learning</a> | <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Cyber%20Security%20Resources.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-shield-light.svg"><img src="assets/link-shield-dark.svg" width="16" align="absmiddle" alt=""></picture> Cyber security</a> |
+| <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Game%20Development%20Resources.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-gamepad-2-light.svg"><img src="assets/link-gamepad-2-dark.svg" width="16" align="absmiddle" alt=""></picture> Game development</a> | <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/Deep%20Learning%20resources.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-layers-light.svg"><img src="assets/link-layers-dark.svg" width="16" align="absmiddle" alt=""></picture> Deep learning</a> | |
+| | <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources/blob/main/AI%20resources.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-bot-light.svg"><img src="assets/link-bot-dark.svg" width="16" align="absmiddle" alt=""></picture> AI</a> | |
 
 </details>
 
 <details>
 <summary><b>I want to contribute code</b></summary>
 
-1. Pick a repository. [Tech Resources](https://github.com/MicrosoftStudentChapter/Tech-Resources) suits a first pull request, and [Linky](https://github.com/MicrosoftStudentChapter/Linky/issues) has open issues if you'd rather write code.
+1. Pick a repository. <a href="https://github.com/MicrosoftStudentChapter/Tech-Resources"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-markdown-light.svg"><img src="assets/link-markdown-dark.svg" width="16" align="absmiddle" alt=""></picture> Tech Resources</a> suits a first pull request, and <a href="https://github.com/MicrosoftStudentChapter/Linky/issues"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-github-light.svg"><img src="assets/link-github-dark.svg" width="16" align="absmiddle" alt=""></picture> Linky</a> has open issues if you'd rather write code.
 2. Fork it, make your change on a branch, and open a pull request that says what changed and why.
-3. Read our [Code of Conduct](https://github.com/MicrosoftStudentChapter/Code_of_Conduct) before you join in.
+3. Read our <a href="https://github.com/MicrosoftStudentChapter/Code_of_Conduct"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-book-open-light.svg"><img src="assets/link-book-open-dark.svg" width="16" align="absmiddle" alt=""></picture> Code of Conduct</a> before you join in.
 
 </details>
 
 <details>
 <summary><b>I study at Thapar</b></summary>
 
-[Make your timetable](https://timetable.mlsctiet.com), then come and find us on [Discord](https://discord.gg/hbNeZtS62D).
+<a href="https://timetable.mlsctiet.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-calendar-light.svg"><img src="assets/link-calendar-dark.svg" width="16" align="absmiddle" alt=""></picture> Make your timetable</a>, then come and find us on <a href="https://discord.gg/hbNeZtS62D"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-discord-light.svg"><img src="assets/link-discord-dark.svg" width="16" align="absmiddle" alt=""></picture> Discord</a>.
 
 </details>
 
 <details>
 <summary><b>I want to sponsor, speak or run a workshop</b></summary>
 
-Write to [msc@thapar.edu](mailto:msc@thapar.edu) and tell us what you have in mind.
+<a href="mailto:msc@thapar.edu"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-mail-light.svg"><img src="assets/link-mail-dark.svg" width="16" align="absmiddle" alt=""></picture> Email us</a> and tell us what you have in mind.
 
 </details>
 
@@ -72,4 +72,9 @@ Write to [msc@thapar.edu](mailto:msc@thapar.edu) and tell us what you have in mi
 <a href="https://makeathon7.mlsctiet.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/edition-7-light.svg"><img src="assets/edition-7-dark.svg" width="122" alt="Makeathon 7"></picture></a>
 <a href="https://makeathon8.mlsctiet.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/edition-8-light.svg"><img src="assets/edition-8-dark.svg" width="122" alt="Makeathon 8"></picture></a>
 
-[Instagram](https://instagram.com/mlsc_tiet) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/company/microsoft-learn-student-chapter/) &nbsp;·&nbsp; [YouTube](https://www.youtube.com/c/microsoftlearnstudentchaptertietpatiala) &nbsp;·&nbsp; [Everything else](https://linktr.ee/MLSCTIET)
+## Follow us
+
+<a href="https://instagram.com/mlsc_tiet"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-instagram-light.svg"><img src="assets/button-instagram-dark.svg" width="133" alt="Instagram"></picture></a>
+<a href="https://www.linkedin.com/company/microsoft-learn-student-chapter/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-linkedin-light.svg"><img src="assets/button-linkedin-dark.svg" width="122" alt="LinkedIn"></picture></a>
+<a href="https://www.youtube.com/c/microsoftlearnstudentchaptertietpatiala"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-youtube-light.svg"><img src="assets/button-youtube-dark.svg" width="124" alt="YouTube"></picture></a>
+<a href="https://linktr.ee/MLSCTIET"><picture><source media="(prefers-color-scheme: light)" srcset="assets/button-linktree-light.svg"><img src="assets/button-linktree-dark.svg" width="118" alt="Linktree, with all our links"></picture></a>
